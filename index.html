@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Secretaria de Assistência Social — Agendamentos de RG</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="sidebar hidden">
+    <div class="brand">
+      <h2>SECRETARIA DE ASSISTÊNCIA SOCIAL</h2>
+      <div class="subtitle">Sistema de Agendamentos de RG</div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn" onclick="showView('agenda')">📅 Agendar</button>
+      <button class="nav-btn" onclick="showView('lista')">📋 Agendados</button>
+      <button class="nav-btn" onclick="showView('encaminhados')">📦 Encaminhados</button>
+      <button class="nav-btn" onclick="showView('recebidos')">📥 Recebidos</button>
+      <button class="nav-btn" onclick="showView('entregues')">📤 Entregues</button>
+      <button class="nav-btn" onclick="showView('excluidos')">🗑 Excluídos</button>
+
+      <button class="nav-btn admin-only" onclick="showView('logs')" style="display:none;">📊 Logs</button>
+      <button class="nav-btn admin-only" onclick="showView('admin')" style="display:none;">👥 Admin</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div id="currentUserLabel">Usuário: —</div>
+      <button class="nav-btn logout" onclick="logout()">🔒 Sair</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <header class="topbar">
+      <h1 class="app-title">Agendamentos de RG</h1>
+    </header>
+
+    <!-- LOGIN -->
+    <section id="view-login" class="view card visible">
+      <h2>Entrar</h2>
+      <div class="form-row"><label>Usuário</label><input id="username"></div>
+      <div class="form-row"><label>Senha</label><input id="password" type="password"></div>
+      <div class="form-row"><button class="btn primary" onclick="login()">Entrar</button></div>
+      <p id="login-error" class="error"></p>
+    </section>
+
+    <!-- NOVO AGENDAMENTO -->
+    <section id="view-agenda" class="view card hidden">
+      <h2>Novo Agendamento</h2>
+
+      <form id="form-agenda" onsubmit="adicionarAgendamento(event)">
+        <div class="form-grid">
+          <div><label>Nome completo</label><input id="nome" required></div>
+          <div><label>CPF</label><input id="cpf" required></div>
+          <div><label>Telefone</label><input id="telefone" required></div>
+          <div><label>Data</label><input id="data" type="date" required></div>
+          <div>
+            <label>Turno</label>
+            <select id="turno">
+              <option>Manhã</option>
+              <option>Tarde</option>
+            </select>
+          </div>
+          <div>
+            <label>Acompanhante</label>
+            <select id="acompanhante">
+              <option>Não</option>
+              <option>Sim</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn primary">Agendar</button>
+          <button type="button" class="btn" onclick="showView('lista')">Ver Lista</button>
+        </div>
+
+        <p id="agenda-msg" class="muted"></p>
+      </form>
+    </section>
+
+    <!-- LISTA DE AGENDADOS -->
+    <section id="view-lista" class="view card hidden">
+      <h2>Agendados</h2>
+
+      <div class="filters">
+        <label>Filtrar por data</label>
+        <input id="filtroData" type="date" onchange="filtrarPorData()">
+        <button class="btn-mini" onclick="limparFiltro()">Limpar</button>
+      </div>
+
+      <div class="tables">
+
+        <div class="table-wrap">
+          <h3>Manhã</h3>
+          <table>
+            <thead>
+              <tr><th>Nº</th><th>Nome</th><th>CPF</th><th>Telefone</th><th>Data</th><th>Acomp</th><th>Ações</th></tr>
+            </thead>
+            <tbody id="tabela-agenda-manha"></tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <h3>Tarde</h3>
+          <table>
+            <thead>
+              <tr><th>Nº</th><th>Nome</th><th>CPF</th><th>Telefone</th><th>Data</th><th>Acomp</th><th>Ações</th></tr>
+            </thead>
+            <tbody id="tabela-agenda-tarde"></tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button class="btn" onclick="showView('agenda')">Voltar</button>
+        <button class="btn" onclick="imprimirAgendadosManha()">Imprimir Manhã</button>
+        <button class="btn" onclick="imprimirAgendadosTarde()">Imprimir Tarde</button>
+      </div>
+    </section>
+
+    <!-- ENCAMINHADOS -->
+    <section id="view-encaminhados" class="view card hidden">
+      <h2>Encaminhados</h2>
+
+      <div class="tables">
+        <div class="table-wrap">
+          <h3>Manhã</h3>
+          <table>
+            <thead><tr><th>Nº</th><th>Nome</th><th>CPF</th><th>Data</th><th>Turno</th><th>Ações</th></tr></thead>
+            <tbody id="tabela-encaminhados-manha"></tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <h3>Tarde</h3>
+          <table>
+            <thead><tr><th>Nº</th><th>Nome</th><th>CPF</th><th>Data</th><th>Turno</th><th>Ações</th></tr></thead>
+            <tbody id="tabela-encaminhados-tarde"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn" onclick="showView('agenda')">Voltar</button>
+        <button class="btn" onclick="imprimirEncaminhados()">Imprimir</button>
+      </div>
+    </section>
+
+    <!-- RECEBIDOS -->
+    <section id="view-recebidos" class="view card hidden">
+      <h2>Recebidos</h2>
+
+      <div class="tables">
+        <div class="table-wrap">
+          <h3>Manhã</h3>
+          <table>
+            <thead><tr><th>Nº</th><th>Nome</th><th>CPF</th><th>Data</th><th>Turno</th><th>Ações</th></tr></thead>
+            <tbody id="tabela-recebidos-manha"></tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <h3>Tarde</h3>
+          <table>
+            <thead><tr><th>Nº</th><th>Nome</th><th>CPF</th><th>Data</th><th>Turno</th><th>Ações</th></tr></thead>
+            <tbody id="tabela-recebidos-tarde"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn" onclick="showView('agenda')">Voltar</button>
+        <button class="btn" onclick="imprimirRecebidos()">Imprimir</button>
+      </div>
+    </section>
+
+    <!-- ENTREGUES -->
+    <section id="view-entregues" class="view card hidden">
+      <h2>Entregues</h2>
+
+      <div class="tables">
+        <div class="table-wrap">
+          <h3>Manhã</h3>
+          <table>
+            <thead><tr><th>Nº</th><th>Nome</th><th>CPF</th><th>Data</th><th>Turno</th></tr></thead>
+            <tbody id="tabela-entregues-manha"></tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <h3>Tarde</h3>
+          <table>
+            <thead><tr><th>Nº</th><th>Nome</th><th>CPF</th><th>Data</th><th>Turno</th></tr></thead>
+            <tbody id="tabela-entregues-tarde"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn" onclick="showView('agenda')">Voltar</button>
+        <button class="btn" onclick="imprimirEntregues()">Imprimir</button>
+      </div>
+    </section>
+
+    <!-- EXCLUÍDOS -->
+    <section id="view-excluidos" class="view card hidden">
+      <h2>Excluídos</h2>
+      <table>
+        <thead><tr><th>Nome</th><th>CPF</th><th>Data</th><th>Turno</th><th>Motivo</th><th>Por</th><th>TS</th></tr></thead>
+        <tbody id="tabela-excluidos"></tbody>
+      </table>
+
+      <div class="form-actions">
+        <button class="btn" onclick="showView('agenda')">Voltar</button>
+      </div>
+    </section>
+
+    <!-- LOGS -->
+    <section id="view-logs" class="view card hidden">
+      <h2>Logs do Sistema</h2>
+      <table>
+        <thead><tr><th>Horário</th><th>Ação</th><th>ID</th><th>Por</th><th>Nota</th></tr></thead>
+        <tbody id="tabela-logs"></tbody>
+      </table>
+
+      <div class="form-actions">
+        <button class="btn" onclick="showView('agenda')">Voltar</button>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="view-admin" class="view card hidden">
+      <h2>Painel Administrativo</h2>
+
+      <h3>Cadastrar Funcionário</h3>
+      <div class="form-row">
+        <input id="newUser" placeholder="Usuário" />
+        <input id="newPass" type="password" placeholder="Senha" />
+        <label><input id="isAdmin" type="checkbox" /> Admin?</label>
+        <button class="btn" onclick="addUsuario()">Cadastrar</button>
+      </div>
+
+      <h3>Funcionários</h3>
+      <ul id="listaUsuarios" class="user-list"></ul>
+
+      <h3>Ferramentas</h3>
+      <button class="btn danger" onclick="apagarDadosDeTeste()">Apagar Dados de Teste</button>
+
+      <div class="form-actions">
+        <button class="btn" onclick="showView('agenda')">Voltar</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+
+
+

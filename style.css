@@ -1,0 +1,242 @@
+/* ======== RESET ======== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ======== LAYOUT ======== */
+body {
+  background: #f6f0ff; /* lilás super claro */
+  color: #333;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ======== SIDEBAR ======== */
+.sidebar {
+  width: 260px;
+  background: #c8a7ff; /* lilás médio */
+  color: #fff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar.hidden {
+  display: none;
+}
+
+.brand h2 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.nav {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav-btn {
+  background: #e8d9ff; /* lilás bem claro */
+  padding: 10px 15px;
+  border-radius: 6px;
+  border: none;
+  color: #4c176d;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.nav-btn:hover {
+  background: #f3eaff;
+}
+
+.logout {
+  margin-top: 20px;
+  background: #a46dff;
+  color: #fff;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* ======== MAIN ======== */
+.container {
+  flex: 1;
+  padding: 30px;
+}
+
+.topbar h1 {
+  color: #5e1d82;
+}
+
+/* ======== CARDS ======== */
+.card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0px 0px 15px rgba(120,0,255,0.08);
+  margin-bottom: 30px;
+}
+
+/* ======== FORM ======== */
+.form-row,
+.form-grid div {
+  margin-bottom: 15px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5e1d82;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #d7b9ff;
+  background: #faf5ff;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #c79dff;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 15px;
+}
+
+/* ======== BUTTONS ======== */
+.btn {
+  background: #c8a7ff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #4c176d;
+}
+
+.btn:hover {
+  background: #d7b9ff;
+}
+
+.primary {
+  background: #a46dff;
+  color: #fff;
+}
+
+.primary:hover {
+  background: #b889ff;
+}
+
+.btn-mini {
+  background: #d7b9ff;
+  border: none;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-mini:hover {
+  background: #e8d9ff;
+}
+
+.danger {
+  background: #d85e9f;
+  color: white;
+}
+
+.danger:hover {
+  background: #e578b1;
+}
+
+/* ======== TABELAS ======== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* Cabeçalho */
+table thead {
+  background: #b889ff;  /* lilás forte */
+  color: white;
+}
+
+table th {
+  padding: 8px;
+  border: 1px solid #d7b9ff;
+}
+
+/* Corpo */
+table td {
+  padding: 8px;
+  border: 1px solid #e3d4ff; /* borda clara */
+  color: #402060;
+}
+
+/* Linhas alternadas */
+table tbody tr:nth-child(odd) {
+  background: #faf5ff;
+}
+
+table tbody tr:nth-child(even) {
+  background: #f3eaff;
+}
+
+/* Hover suave */
+table tbody tr:hover {
+  background: #e9ddff;
+}
+
+/* ======== TITULOS ======== */
+h2, h3 {
+  color: #5e1d82;
+  margin-bottom: 15px;
+}
+
+/* ======== OUTROS ======== */
+.error {
+  color: #d6006d;
+  margin-top: 10px;
+}
+
+.muted {
+  color: #6d4b8e;
+  margin-top: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+.visible {
+  display: block;
+}
+
+.table-wrap {
+  margin-bottom: 30px;
+}
